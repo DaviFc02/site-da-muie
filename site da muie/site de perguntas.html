@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Aniversário de Amizade — Parabéns minha grande, amiga</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600;800&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --accent:#ff6b6b; --accent-2:#ffd166; --glass: rgba(255,255,255,0.04);
+      --max-w:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Montserrat,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial}
+    body{background:linear-gradient(180deg,var(--bg) 0%, #071126 100%); color:#e6eef8; -webkit-font-smoothing:antialiased}
+
+    .wrap{max-width:var(--max-w);margin:40px auto;padding:28px;border-radius:18px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow:0 10px 40px rgba(2,6,23,0.6);position:relative}
+
+    header{display:flex;gap:20px;align-items:center}
+    .logo{width:82px;height:82px;border-radius:50%;overflow:hidden;border:3px solid var(--accent-2)}
+    .logo img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+    h1{margin:0;font-size:34px}
+    p.lead{margin:4px 0 0;color:#bcd3f0}
+
+    .typewriter { border-right: .15em solid var(--accent-2); white-space: nowrap; overflow: hidden; animation: typing 4s steps(40,end), blink .75s step-end infinite; }
+    @keyframes typing { from { width: 0 } to { width: 100% } }
+    @keyframes blink { 50% { border-color: transparent } }
+
+    .hero{display:grid;grid-template-columns:1fr 380px;gap:26px;margin-top:20px}
+    .card{background:var(--card);padding:18px;border-radius:14px;box-shadow:inset 0 -1px 0 rgba(255,255,255,0.02);}
+
+    .message{padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02))}
+    .message h2{font-family:Great Vibes, cursive;margin:0;font-size:36px}
+    .message p{margin-top:8px;color:#d7e6ff}
+
+    .timeline{margin-top:14px;display:flex;flex-direction:column;gap:12px}
+    .event{display:flex;gap:12px;align-items:flex-start}
+    .badge{min-width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent-2),var(--accent));display:flex;align-items:center;justify-content:center;font-weight:700;color:#081124}
+    .event p{margin:0;color:#cfe5ff}
+
+    footer{margin-top:18px;text-align:center;color:#9fb6d9}
+
+    .controls{display:flex;gap:8px;align-items:center}
+    .btn{padding:8px 12px;border-radius:10px;background:linear-gradient(90deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));border:1px solid rgba(255,255,255,0.03);cursor:pointer}
+
+    #confetti{position:fixed;left:0;top:0;pointer-events:none;width:100%;height:100%;z-index:10}
+
+    .texto-meio { padding: 40px 20px; text-align: center; background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border-radius: 12px; font-size: 1.2rem; color: #d7e6ff; }
+    .texto-meio h2 { margin: 0 0 12px; font-family: 'Great Vibes', cursive; font-size: 36px; color: var(--accent-2); }
+
+    .photo-section{margin-top:28px}
+    .photo-section h2{font-family:'Great Vibes',cursive;font-size:36px;color:var(--accent-2);margin-bottom:14px;text-align:center}
+    .photo-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+    .photo-gallery img{width:100%;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,0.4);transition:transform .3s ease}
+    .photo-gallery img:hover{transform:scale(1.05)}
+
+    .birthday-cake { position: fixed; bottom: 20px; right: 20px; width: 60px; height: 80px; z-index: 15; display: flex; flex-direction: column; align-items: center; pointer-events: none; }
+    .cake-base { width: 60px; height: 40px; background: linear-gradient(135deg, #ff6b6b, #ffd166); border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.4); position: relative; }
+    .candle { width: 8px; height: 20px; background: #fff; position: absolute; top: -20px; border-radius: 2px; }
+    .flame { width: 10px; height: 12px; background: radial-gradient(circle at 50% 50%, #ffdd00, #ff6b6b); position: absolute; top: -28px; border-radius: 50%; animation: flicker 0.3s infinite alternate; }
+    @keyframes flicker { 0% { transform: scale(1) translateY(0); opacity: 1; } 50% { transform: scale(1.1) translateY(-2px); opacity: 0.8; } 100% { transform: scale(0.9) translateY(1px); opacity: 0.9; } }
+
+    .hearts { position: fixed; top:0; left:0; width:100%; height:100%; overflow:hidden; z-index:-1; }
+    .heart { position:absolute; bottom:-10px; color:#ff6b81; font-size:20px; animation: rise 10s linear infinite; }
+    @keyframes rise { 0% { transform: translateY(0) rotate(0deg); opacity:1 } 100% { transform: translateY(-110vh) rotate(720deg); opacity:0 } }
+
+    .hidden-message { cursor:pointer; color:#ffd166; margin:6px 0; }
+    .hidden-message:hover { text-decoration: underline; }
+
+    .quiz { margin-top:28px; padding:18px; border-radius:12px; background:rgba(255,255,255,0.03); }
+    .quiz h2 { font-family:'Great Vibes', cursive; color: var(--accent-2); }
+    .quiz button { margin:4px 4px 4px 0; padding:6px 12px; border-radius:10px; background:linear-gradient(135deg, var(--accent-2), var(--accent)); border:none; color:#081124; cursor:pointer; }
+
+    .contador-amizade {
+      text-align: center;
+      margin: 30px 0;
+      padding: 20px;
+      background: rgba(255, 182, 193, 0.1);
+      border: 2px solid #ffb6c1;
+      border-radius: 15px;
+      font-size: 1.5rem;
+      color: #fff;
+      box-shadow: 0 0 10px rgba(255, 182, 193, 0.3);
+    }
+    .contador-amizade h2 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+      color: #ffb6c1;
+    }
+
+    @media (max-width:880px){.hero{grid-template-columns:1fr;}.logo{display:none}.wrap{margin:18px}}
+  </style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+
+<div class="wrap">
+  <header>
+    <div class="logo"><img src="avatar.jpg" alt="Avatar"></div>
+    <div>
+      <h1 class="typewriter">Três Anos, Mil Memórias, Uma Amizade Incomparável</h1>
+      <p class="lead">Três anos que você atura a pessoinha mais chata do mundo.</p>
+    </div>
+    <div style="margin-left:auto" class="controls">
+      <button class="btn" id="confettiBtn">🎉 Soltar confete</button>
+    </div>
+  </header>
+
+  <!-- Contador -->
+  <div class="contador-amizade">
+    <h2>⏳ Já estamos juntos há:</h2>
+    <p id="contador"></p>
+  </div>
+
+  <section class="hero">
+    <div class="card">
+      <div class="gallery">
+        <div class="texto-meio">
+          <h2>Minha, querida amiga</h2>
+          <p>Minha amiga, hoje completamos 3 anos de amizade, mas, como já disse outras vezes, parece que te conheço há uma vida inteira. A nossa conexão é única e genuína. Nunca precisei forçar nada com você — tudo sempre aconteceu de forma sincera e natural. Eu me considero a pessoa mais sortuda do mundo por ter uma amiga tão querida, incrível, divertida, conselheira maravilhosa, parceira, confidente… alguém cuja presença é sempre leve e agradável (não à toa você é minha companhia favorita). Amorosa, dedicada, responsável, carismática, confiável, engraçada kkkkk (amo demais seu senso de humor, muie!), forte, fofíssima, inteligente… acho que você já entendeu que tem muitas qualidades, né? kkkkk Enfim, o que importa é que, acima de tudo, você é uma mulher extraordinária e uma amiga incrível — literalmente a melhor que eu poderia ter. Obrigado por ter escolhido ser minha amiga e por continuar fazendo essa escolha todos os dias. Espero poder compartilhar muitos e muitos anos ao seu lado, viver novas aventuras, acumular histórias e dividir ainda mais momentos especiais. Eu amo você, muie 💙 ❤️p>
+        </div>
+      </div>
+
+      <div class="timeline">
+        <div class="event"><div class="badge">01</div><p><strong>Primeira partidinha juntos</strong><br>Um sábado inesquecível — foi naquela mirage que começou tudo.</p></div>
+        <div class="event"><div class="badge">02</div><p><strong>Amizade verdadeira</strong><br>Nos divertimos, rimos e jogamos como ninguém.</p></div>
+        <div class="event"><div class="badge">03</div><p><strong>Presentes, memes e apoio</strong><br>Obrigado por estar sempre presente.</p></div>
+      </div>
+
+      <p>Clique nas frases para revelar mensagens escondidas:</p>
+      <p class="hidden-message" onclick="alert('Te amo 💕')">Mensagem 1</p>
+      <p class="hidden-message" onclick="alert('Obrigado por ser a melhor amiga do mundo 🌍')">Mensagem 2</p>
+      <p class="hidden-message" onclick="alert('Você é incrível ✨')">Mensagem 3</p>
+
+      <div class="quiz">
+        <h2>🎮 Quiz da Nossa Amizade</h2>
+        <div id="quiz-container"></div>
+        <p id="result"></p>
+      </div>
+
+      <div style="text-align:center; margin:20px 0;">
+        <button id="spotifyPlayBtn" class="btn">🎵 Nossa Playlist</button>
+      </div>
+      <div id="spotifyContainer" style="display:none; text-align:center; margin-top:10px;">
+        <iframe src="https://open.spotify.com/embed/playlist/408r2WdCBB2gGZXz5UkjUT?si=712a3a7c6f8a46e5"
+                width="300" height="80" frameborder="0" allowtransparency="true" allow="encrypted-media"></iframe>
+      </div>
+    </div>
+
+    <aside class="card message">
+      <h2>Pra você, com carinho</h2>
+      <p>Mensagem lateral personalizada...</p>
+    </aside>
+  </section>
+
+  <section class="card photo-section">
+    <h2>📸 Momentos que marcaram nossa amizade</h2>
+    <div class="photo-gallery">
+      <img src="davi e jaq.jpg" alt="Foto 1">
+      <img src="davi e jaq de novo.jpeg" alt="Foto 2">
+      <img src="davi e jaq macetando no wing.jpg" alt="foto 3">
+    </div>
+  </section>
+
+  <footer>
+    <small>Feito com ❤️ — Feliz 3 anos de amizade e que venham muitos mais.</small>
+  </footer>
+</div>
+
+<div class="birthday-cake">
+  <div class="cake-base"></div>
+  <div class="candle"></div>
+  <div class="flame"></div>
+</div>
+
+<div class="hearts" id="hearts"></div>
+
+<script>
+  // Confete
+  const confettiCanvas = document.getElementById('confetti');
+  const ctx = confettiCanvas.getContext('2d');
+  function resize(){confettiCanvas.width = innerWidth; confettiCanvas.height = innerHeight}
+  window.addEventListener('resize', resize); resize();
+  function random(a,b){return Math.random()*(b-a)+a}
+  function makeConfetti(){
+    const pieces = [];
+    for(let i=0;i<120;i++) pieces.push({x:random(0,confettiCanvas.width), y:random(-confettiCanvas.height,0), r:random(6,12), vx:random(-2,2), vy:random(1,6), color:`hsl(${Math.floor(random(0,360))} 70% 60%)`})
+    let raf;
+    function draw(){ 
+      ctx.clearRect(0,0,confettiCanvas.width, confettiCanvas.height); 
+      for(const p of pieces){ 
+        p.x += p.vx; p.y += p.vy; p.vy += 0.05; 
+        ctx.fillStyle = p.color; 
+        ctx.beginPath(); 
+        ctx.ellipse(p.x,p.y,p.r,p.r*0.6,0,0,Math.PI*2); 
+        ctx.fill(); 
+      } 
+      raf = requestAnimationFrame(draw); 
+    }
+    draw();
+    setTimeout(()=>cancelAnimationFrame(raf), 4200);
+  }
+  document.getElementById('confettiBtn').addEventListener('click', makeConfetti);
+
+  // Corações
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 10 + "px";
+    heart.innerText = "❤";
+    document.getElementById("hearts").appendChild(heart);
+    setTimeout(() => heart.remove(), 10000);
+  }
+  setInterval(createHeart, 500);
+
+  // Quiz
+  const quizData = [
+    { question: "Qual foi o primeiro mapa que jogamos juntos?", options: ["a) Mirage", "b) Overpass", "c) Inferno"], correct: "a) Mirage" },
+    { question: "Tirando CS, qual o primeiro jogo que jogamos juntos?", options: ["a) Valorant", "b) A Way Out", "c) We Were Here"], correct: "c) We Were Here" },
+    { question: "Qual o jogo modo história que mais gostamos de jogar?", options: ["a) It Takes Two", "b) Split Fiction", "c) We Were Here Forever"], correct: "a) It Takes Two" },
+    { question: "Nós somos os ______ piores o que do Wingman?", options: ["a) Players", "b) Xiters", "c) Globais"], correct: "c) Globais" },
+    { question: "Complete a frase: Onde você botou o bilhete?", options: ["a) No retry", "b) Na máquina certa", "c) Em lugar nenhum"], correct: "a) No retry" }
+  ];
+
+  const quizContainer = document.getElementById("quiz-container");
+  const result = document.getElementById("result");
+  let currentQuestion = 0;
+  let score = 0;
+
+  function loadQuestion() {
+    if (currentQuestion < quizData.length) {
+      const q = quizData[currentQuestion];
+      quizContainer.innerHTML = `
+        <h3>${q.question}</h3>
+        ${q.options.map(opt => `<button onclick="checkAnswer('${opt}')">${opt}</button>`).join("")}
+      `;
+    } else {
+      quizContainer.innerHTML = "";
+      result.innerText = `Fim do quiz! Você acertou ${score} de ${quizData.length} perguntas 🎉`;
+    }
+  }
+
+  function checkAnswer(answer) {
+    if (answer === quizData[currentQuestion].correct) {
+      score++;
+      alert("✅ Resposta certa!");
+    } else {
+      alert("❌ Resposta errada!");
+    }
+    currentQuestion++;
+    loadQuestion();
+  }
+  loadQuestion();
+
+  // Contador de amizade
+  function atualizarContador() {
+    const inicio = new Date(2022, 9, 2);
+    const hoje = new Date();
+    const diffTempo = hoje - inicio;
+    const dias = Math.floor(diffTempo / (1000*60*60*24));
+    const anos = Math.floor(dias/365);
+    const meses = Math.floor((dias%365)/30);
+    const diasRestantes = dias - (anos*365) - (meses*30);
+    document.getElementById("contador").innerText = `${anos} anos, ${meses} meses e ${diasRestantes} dias de amizade 💖`;
+  }
+  atualizarContador();
+
+  // Spotify
+  const spotifyBtn = document.getElementById('spotifyPlayBtn');
+  const spotifyContainer = document.getElementById('spotifyContainer');
+  spotifyBtn.addEventListener('click', () => {
+    spotifyContainer.style.display = 'block';
+    spotifyBtn.style.display = 'none';
+  });
+</script>
+</body>
+</html>
